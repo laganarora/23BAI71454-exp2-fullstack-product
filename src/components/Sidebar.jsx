@@ -10,7 +10,7 @@ import {
   Typography,
   useTheme,
   useMediaQuery,
-} from '@mui/material';
+} from "@mui/material";
 import {
   Dashboard as DashboardIcon,
   ShoppingCart,
@@ -19,27 +19,27 @@ import {
   Settings,
   Assignment,
   AccountCircle,
-} from '@mui/icons-material';
-import { useNavigate, useLocation } from 'react-router-dom';
+} from "@mui/icons-material";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const drawerWidth = 260;
 
 const menuItems = [
-  { text: 'Dashboard', icon: <DashboardIcon />, path: '/' },
-  { text: 'Products', icon: <ShoppingCart />, path: '/products' },
-  { text: 'Users', icon: <People />, path: '/users' },
-  { text: 'Analytics', icon: <BarChart />, path: '/analytics' },
-  { text: 'Reports', icon: <Assignment />, path: '/reports' },
+  { text: "Dashboard", icon: <DashboardIcon />, path: "/" },
+  { text: "Products", icon: <ShoppingCart />, path: "/products" },
+  { text: "Users", icon: <People />, path: "/users" },
+  { text: "Analytics", icon: <BarChart />, path: "/analytics" },
+  { text: "Reports", icon: <Assignment />, path: "/reports" },
 ];
 
 const secondaryItems = [
-  { text: 'Profile', icon: <AccountCircle />, path: '/profile' },
-  { text: 'Settings', icon: <Settings />, path: '/settings' },
+  { text: "Profile", icon: <AccountCircle />, path: "/profile" },
+  { text: "Settings", icon: <Settings />, path: "/settings" },
 ];
 
 export default function Sidebar({ open, onClose }) {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -55,14 +55,14 @@ export default function Sidebar({ open, onClose }) {
       <Box
         sx={{
           p: 2,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           minHeight: 64,
           background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
         }}
       >
-        <Typography variant="h6" sx={{ color: 'white', fontWeight: 700 }}>
+        <Typography variant="h6" sx={{ color: "white", fontWeight: 700 }}>
           CU Dashboard
         </Typography>
       </Box>
@@ -75,21 +75,21 @@ export default function Sidebar({ open, onClose }) {
               selected={location.pathname === item.path}
               sx={{
                 borderRadius: 2,
-                '&.Mui-selected': {
-                  bgcolor: 'primary.main',
-                  color: 'white',
-                  '&:hover': {
-                    bgcolor: 'primary.dark',
+                "&.Mui-selected": {
+                  bgcolor: "primary.main",
+                  color: "white",
+                  "&:hover": {
+                    bgcolor: "primary.dark",
                   },
-                  '& .MuiListItemIcon-root': {
-                    color: 'white',
+                  "& .MuiListItemIcon-root": {
+                    color: "white",
                   },
                 },
               }}
             >
               <ListItemIcon
                 sx={{
-                  color: location.pathname === item.path ? 'white' : 'inherit',
+                  color: location.pathname === item.path ? "white" : "inherit",
                 }}
               >
                 {item.icon}
@@ -110,21 +110,21 @@ export default function Sidebar({ open, onClose }) {
               selected={location.pathname === item.path}
               sx={{
                 borderRadius: 2,
-                '&.Mui-selected': {
-                  bgcolor: 'secondary.main',
-                  color: 'white',
-                  '&:hover': {
-                    bgcolor: 'secondary.dark',
+                "&.Mui-selected": {
+                  bgcolor: "secondary.main",
+                  color: "white",
+                  "&:hover": {
+                    bgcolor: "secondary.dark",
                   },
-                  '& .MuiListItemIcon-root': {
-                    color: 'white',
+                  "& .MuiListItemIcon-root": {
+                    color: "white",
                   },
                 },
               }}
             >
               <ListItemIcon
                 sx={{
-                  color: location.pathname === item.path ? 'white' : 'inherit',
+                  color: location.pathname === item.path ? "white" : "inherit",
                 }}
               >
                 {item.icon}
@@ -151,8 +151,8 @@ export default function Sidebar({ open, onClose }) {
             keepMounted: true,
           }}
           sx={{
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
+            "& .MuiDrawer-paper": {
+              boxSizing: "border-box",
               width: drawerWidth,
             },
           }}
@@ -163,11 +163,16 @@ export default function Sidebar({ open, onClose }) {
         <Drawer
           variant="permanent"
           sx={{
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
+            "& .MuiDrawer-paper": {
+              boxSizing: "border-box",
               width: drawerWidth,
               mt: 8,
-              height: 'calc(100% - 64px)',
+              height: "calc(100% - 64px)",
+              transition: "transform 220ms ease",
+              transform: "translateX(0)",
+              "&:hover": {
+                transform: "translateX(-6px)",
+              },
             },
           }}
           open

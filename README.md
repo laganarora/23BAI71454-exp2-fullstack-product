@@ -32,13 +32,13 @@ A responsive admin-style dashboard built with React, Vite, and Material UI. It i
 ## Getting Started
 
 1. Install dependencies
-	- npm install
+   - npm install
 2. Start the dev server
-	- npm run dev
+   - npm run dev
 3. Build for production
-	- npm run build
+   - npm run build
 4. Preview the production build
-	- npm run preview
+   - npm run preview
 
 ## Scripts
 
@@ -52,6 +52,11 @@ A responsive admin-style dashboard built with React, Vite, and Material UI. It i
 - src/components — UI building blocks (Navbar, Sidebar, cards, tables)
 - src/pages — route-level pages
 - src/theme — MUI theme configuration
+
+## Author
+
+- **Name:** lagan arora
+- **Email:** laganarora99@gmail.com
 
 ## Notes
 

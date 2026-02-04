@@ -11,20 +11,20 @@ import {
   Tooltip,
   useMediaQuery,
   useTheme,
-} from '@mui/material';
+} from "@mui/material";
 import {
   Menu as MenuIcon,
   Notifications as NotificationsIcon,
   AccountCircle,
   Settings,
   Logout,
-} from '@mui/icons-material';
-import { useState } from 'react';
+} from "@mui/icons-material";
+import { useState } from "react";
 
 export default function Navbar({ onMenuClick }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const handleProfileMenuOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -35,7 +35,11 @@ export default function Navbar({ onMenuClick }) {
   };
 
   return (
-    <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}>
+    <AppBar
+      position="fixed"
+      className="nav-entrance"
+      sx={{ zIndex: (theme) => theme.zIndex.drawer + 1 }}
+    >
       <Toolbar>
         <IconButton
           color="inherit"
@@ -43,15 +47,16 @@ export default function Navbar({ onMenuClick }) {
           edge="start"
           onClick={onMenuClick}
           sx={{ mr: 2 }}
+          className="micro-translate"
         >
           <MenuIcon />
         </IconButton>
 
         <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-          {isMobile ? 'Dashboard' : 'Full Stack Dashboard - CU Edition'}
+          {isMobile ? "Dashboard" : "Full Stack Dashboard - CU Edition"}
         </Typography>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Tooltip title="Notifications">
             <IconButton color="inherit">
               <Badge badgeContent={4} color="error">
@@ -66,9 +71,7 @@ export default function Navbar({ onMenuClick }) {
               color="inherit"
               sx={{ ml: 1 }}
             >
-              <Avatar
-                sx={{ width: 32, height: 32, bgcolor: 'secondary.main' }}
-              >
+              <Avatar sx={{ width: 32, height: 32, bgcolor: "secondary.main" }}>
                 P
               </Avatar>
             </IconButton>
@@ -80,8 +83,8 @@ export default function Navbar({ onMenuClick }) {
           open={Boolean(anchorEl)}
           onClose={handleMenuClose}
           onClick={handleMenuClose}
-          transformOrigin={{ horizontal: 'right', vertical: 'top' }}
-          anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+          transformOrigin={{ horizontal: "right", vertical: "top" }}
+          anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
         >
           <MenuItem>
             <AccountCircle sx={{ mr: 2 }} /> Profile
@@ -89,7 +92,7 @@ export default function Navbar({ onMenuClick }) {
           <MenuItem>
             <Settings sx={{ mr: 2 }} /> Settings
           </MenuItem>
-          <MenuItem sx={{ color: 'error.main' }}>
+          <MenuItem sx={{ color: "error.main" }}>
             <Logout sx={{ mr: 2 }} /> Logout
           </MenuItem>
         </Menu>
